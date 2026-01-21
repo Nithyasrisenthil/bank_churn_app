@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bank Churn Prediction</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f7; }
+        .box {
+            width: 400px;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            margin-top: 50px;
+            border-radius: 10px;
+        }
+        input, button {
+            width: 100%;
+            margin: 5px 0;
+            padding: 8px;
+        }
+        button {
+            background: #2e86c1;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+<div class="box">
+    <h2>Bank Churn Prediction</h2>
+    <form action="/predict" method="post">
+        <input type="number" name="CreditScore" placeholder="Credit Score" required>
+        <input type="number" name="Geography" placeholder="Geography (0/1/2)" required>
+        <input type="number" name="Gender" placeholder="Gender (0=Female,1=Male)" required>
+        <input type="number" name="Age" placeholder="Age" required>
+        <input type="number" name="Tenure" placeholder="Tenure" required>
+        <input type="number" name="Balance" placeholder="Balance" required>
+        <input type="number" name="NumOfProducts" placeholder="Num of Products" required>
+        <input type="number" name="HasCrCard" placeholder="Has Credit Card (0/1)" required>
+        <input type="number" name="IsActiveMember" placeholder="Active Member (0/1)" required>
+        <input type="number" name="EstimatedSalary" placeholder="Estimated Salary" required>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    <h3>{{ prediction_text }}</h3>
+</div>
+</body>
+</html>
